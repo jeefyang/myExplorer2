@@ -23,11 +23,6 @@ const app: Express = express();
 async function bootstrap() {
     console.log('--- 系统启动中 ---');
 
-
-
-
-
-
     console.log('当前是否为开发模式', isDev);
 
     // 正式环境

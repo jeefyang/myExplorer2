@@ -27,13 +27,15 @@ export function apiUrlsTrans<F extends any, T extends any, D extends { [x in str
     logAction?: string; // 如果有这个字段，后端自动挂载操作日志中间件记录数据库
     contentType?: "application/json" | "multipart/form-data";
 } & SecurityConfig }>(headerUrl: string, o: D): { [x in keyof D]: {
+    headerUrl: string;
     url: string;
+    key: string;
 } & D[x]; } {
-    const newO = {} as { [x in keyof D]: { url: string; } & D[x] };
+    const newO = {} as { [x in keyof D]: { headerUrl: string; url: string; key: string; } & D[x] };
     for (const key in o) {
         const c = o[key as keyof D] || {};
         //@ts-ignore
-        newO[key as keyof D] = { url: headerUrl + key, ...c };
+        newO[key as keyof D] = { headerUrl, key, url: headerUrl + key, ...c };
 
     }
     return newO;

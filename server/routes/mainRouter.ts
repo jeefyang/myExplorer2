@@ -1,9 +1,11 @@
 import { Router } from 'express';
 import { useUserRouter } from './userRouter';
+import { useFileRouter } from './fileRouter';
 
 const mainRouter: Router = Router();
 
 useUserRouter(mainRouter);
+useFileRouter(mainRouter);
 
 
 // 2. 【关键】在所有路由之后，定义 404 处理中间件

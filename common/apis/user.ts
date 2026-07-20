@@ -1,6 +1,6 @@
 import { apiUrlsTrans } from './tools/apiUrlsTrans';
 
-export const userApiUrls = apiUrlsTrans("api/user/", {
+export const userApiUrls = apiUrlsTrans("user/", {
     // 1. 登录 (免鉴权)
     "login": {
         method: "POST",

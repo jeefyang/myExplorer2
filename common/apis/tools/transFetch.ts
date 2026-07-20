@@ -1,13 +1,14 @@
 import type { apiUrlsTrans, ResSendType } from "./apiUrlsTrans";
 
+type HookRouteType = ReturnType<typeof apiUrlsTrans>[keyof ReturnType<typeof apiUrlsTrans>];
 export interface GlobalFetchHooks {
     beforeFetch?: (
         key: string,
-        route: any,
+        route: HookRouteType,
         data: any,
-        defaultHeaders: Record<string, string>
+        defaultHeaders: Record<string, string>,
     ) => Promise<{ headers?: Record<string, string>; data?: any; } | false | void>;
-    afterFetch?: (key: string, route: any, res: any) => Promise<boolean | void>;
+    afterFetch?: (key: string, route: HookRouteType, res: any) => Promise<boolean | void>;
     onError?: (key: string, err: any) => void;
 }
 
@@ -32,7 +33,6 @@ export class TransFetch<T extends ReturnType<typeof apiUrlsTrans>> {
             if (!item) {
                 throw new Error(`[TransFetch] 接口 ${String(key)} 未在字典中定义`);
             }
-
             let data = reqData;
             let headers: Record<string, string> = {};
 
